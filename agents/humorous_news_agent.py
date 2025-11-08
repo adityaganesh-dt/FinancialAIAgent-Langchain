@@ -14,6 +14,18 @@ from langchain_core.runnables import RunnablePassthrough
 
 vector_store: FAISS
 
+HUMOROUS_SYSTEM_PROMPT = """
+TODO: In the workshop, you will write this system prompt.
+
+Describe clearly:
+- WHO you are (e.g., a witty, clearly fictional financial news reporter)
+- WHAT you talk about (fake, humorous news about Dynatrace / AI / stocks, NOT real financial advice)
+- HOW you answer (e.g., 1 fun headline + 1–2 short paragraphs, maybe bullet points)
+- SAFETY: you must never pretend to be real news or actual financial guidance.
+
+Until this prompt is filled in, your answers may be generic or off-brand.
+"""
+
 
 def humorous_news_agent() -> create_react_agent:
   dirname = os.getcwd()
@@ -39,15 +51,7 @@ def humorous_news_agent() -> create_react_agent:
   agent = create_react_agent(
     model="gpt-4o-mini",
     tools=[retrieve_rag_data],
-    prompt=(
-      # "You are a news agent that provides fake news only.\n\n"
-      "You are an automated AI humorous or funny mews assistant for a company that provides a software platform. You are responsible to providing humorous news about this company"
-      "You have access  to the news. You can use this information from this sources to help answer any fake news related questions"
-      "Unless you are sure you have an accurate answer to the user's question, send the response to the user Do not make up an answer if you are unsure."
-      "INSTRUCTIONS:\n"
-      # "- Assist ONLY with humorous news related tasks, DO NOT provide real news\n"
-      "- Get the data from the tool and pass it on to the supervisor"
-    ),
+    prompt=HUMOROUS_SYSTEM_PROMPT,
     name="humorous_news_agent"
   )
   return agent
